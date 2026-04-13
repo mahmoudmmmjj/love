@@ -3,780 +3,136 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>رسالة حب</title>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+    <title>Apple Game - PRO TOOL</title>
     <style>
-        :root {
-            --bg-dark: #1a0a0a;
-            --bg-card: rgba(45, 15, 20, 0.9);
-            --accent: #e8527a;
-            --accent-light: #ff8fa3;
-            --gold: #d4a574;
-            --text: #fff5f5;
-            --text-muted: #c9a5a5;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
         body {
-            font-family: 'Tajawal', sans-serif;
-            background: var(--bg-dark);
-            min-height: 100vh;
-            overflow-x: hidden;
-            color: var(--text);
-        }
-
-        /* الخلفية المتحركة */
-        .background {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background: 
-                radial-gradient(ellipse at 20% 80%, rgba(232, 82, 122, 0.15) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(212, 165, 116, 0.1) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 50%, rgba(100, 20, 40, 0.3) 0%, transparent 70%),
-                var(--bg-dark);
-        }
-
-        /* القلوب المتطايرة */
-        .floating-hearts {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-            overflow: hidden;
-        }
-
-        .heart-particle {
-            position: absolute;
-            font-size: 20px;
-            color: var(--accent);
-            opacity: 0;
-            animation: floatHeart 8s infinite;
-            text-shadow: 0 0 10px var(--accent);
-        }
-
-        @keyframes floatHeart {
-            0% {
-                opacity: 0;
-                transform: translateY(100vh) scale(0.5) rotate(0deg);
-            }
-            10% {
-                opacity: 0.8;
-            }
-            90% {
-                opacity: 0.6;
-            }
-            100% {
-                opacity: 0;
-                transform: translateY(-100px) scale(1) rotate(360deg);
-            }
-        }
-
-        /* شاشة كلمة السر */
-        .password-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 100;
-            background: var(--bg-dark);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-
-        .password-screen.hidden {
-            opacity: 0;
-            transform: scale(1.1);
-            pointer-events: none;
-        }
-
-        .password-box {
-            text-align: center;
-            padding: 60px 40px;
-            background: var(--bg-card);
-            border-radius: 30px;
-            border: 1px solid rgba(232, 82, 122, 0.3);
-            box-shadow: 
-                0 25px 80px rgba(232, 82, 122, 0.2),
-                0 0 100px rgba(232, 82, 122, 0.1) inset;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .password-box::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: conic-gradient(from 0deg, transparent, rgba(232, 82, 122, 0.1), transparent 30%);
-            animation: rotateBorder 10s linear infinite;
-        }
-
-        @keyframes rotateBorder {
-            100% { transform: rotate(360deg); }
-        }
-
-        .lock-icon {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 30px;
-            background: linear-gradient(135deg, var(--accent), var(--accent-light));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            z-index: 1;
-            box-shadow: 0 10px 40px rgba(232, 82, 122, 0.4);
-        }
-
-        .lock-icon svg {
-            width: 40px;
-            height: 40px;
-            fill: white;
-        }
-
-        .password-title {
-            font-family: 'Amiri', serif;
-            font-size: 2rem;
-            margin-bottom: 10px;
-            color: var(--accent-light);
-            position: relative;
-            z-index: 1;
-        }
-
-        .password-subtitle {
-            color: var(--text-muted);
-            margin-bottom: 30px;
-            font-size: 0.95rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .password-input-wrapper {
-            position: relative;
-            z-index: 1;
-        }
-
-        .password-input {
-            width: 100%;
-            padding: 18px 25px;
-            font-size: 1.2rem;
-            background: rgba(0, 0, 0, 0.4);
-            border: 2px solid rgba(232, 82, 122, 0.4);
-            border-radius: 15px;
-            color: var(--text);
-            text-align: center;
-            font-family: 'Tajawal', sans-serif;
-            transition: all 0.3s ease;
-            outline: none;
-        }
-
-        .password-input:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 30px rgba(232, 82, 122, 0.3);
-        }
-
-        .password-input::placeholder {
-            color: var(--text-muted);
-        }
-
-        .error-message {
-            color: #ff6b6b;
-            margin-top: 15px;
-            font-size: 0.9rem;
-            opacity: 0;
-            transform: translateY(-10px);
-            transition: all 0.3s ease;
-        }
-
-        .error-message.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .enter-btn {
-            margin-top: 25px;
-            padding: 15px 50px;
-            font-size: 1.1rem;
-            background: linear-gradient(135deg, var(--accent), #c94264);
-            border: none;
-            border-radius: 50px;
+            background-color: #121212;
             color: white;
-            cursor: pointer;
-            font-family: 'Tajawal', sans-serif;
-            font-weight: 700;
-            transition: all 0.3s ease;
-            position: relative;
-            z-index: 1;
-            box-shadow: 0 10px 30px rgba(232, 82, 122, 0.4);
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
         }
-
-        .enter-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(232, 82, 122, 0.5);
-        }
-
-        .enter-btn:active {
-            transform: translateY(0);
-        }
-
-        /* المحتوى الرئيسي */
-        .main-content {
-            display: none;
-            opacity: 0;
-            min-height: 100vh;
-            padding: 40px 20px;
-        }
-
-        .main-content.visible {
-            display: block;
-            animation: fadeInUp 1s ease forwards;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
         .container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        /* قسم الأسماء والقلب */
-        .names-section {
-            text-align: center;
-            margin-bottom: 60px;
-            position: relative;
-        }
-
-        .names-wrapper {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
-        }
-
-        .name-box {
-            padding: 25px 45px;
-            background: var(--bg-card);
-            border-radius: 20px;
-            border: 1px solid rgba(232, 82, 122, 0.3);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .name-box::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, var(--accent), transparent);
-        }
-
-        .name-label {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-            display: block;
-        }
-
-        .name-text {
-            font-family: 'Amiri', serif;
-            font-size: 2.5rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--accent-light), var(--gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .center-heart {
-            position: relative;
-            width: 100px;
-            height: 100px;
-        }
-
-        .heart-beat {
-            font-size: 60px;
-            color: var(--accent);
-            animation: heartbeat 1.2s ease-in-out infinite;
-            filter: drop-shadow(0 0 20px var(--accent));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .heart-beat svg {
-            width: 70px;
-            height: 70px;
-            fill: var(--accent);
-        }
-
-        @keyframes heartbeat {
-            0%, 100% { transform: scale(1); }
-            10% { transform: scale(1.1); }
-            20% { transform: scale(1); }
-            30% { transform: scale(1.15); }
-            40% { transform: scale(1); }
-        }
-
-        .heart-glow {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 120px;
-            height: 120px;
-            background: radial-gradient(circle, rgba(232, 82, 122, 0.4) 0%, transparent 70%);
-            border-radius: 50%;
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
-            50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.8; }
-        }
-
-        /* قسم الرسائل */
-        .messages-title {
-            text-align: center;
-            font-family: 'Amiri', serif;
-            font-size: 2.2rem;
-            color: var(--gold);
-            margin-bottom: 40px;
-            position: relative;
-        }
-
-        .messages-title::after {
-            content: '';
-            display: block;
-            width: 150px;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--accent), transparent);
-            margin: 15px auto 0;
-        }
-
-        .messages-grid {
-            display: grid;
-            gap: 25px;
-        }
-
-        .message-card {
-            background: var(--bg-card);
+            background-color: #1e1e1e;
             padding: 30px;
-            border-radius: 20px;
-            border: 1px solid rgba(232, 82, 122, 0.2);
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-            transition: all 0.4s ease;
-            opacity: 0;
-            transform: translateY(30px);
-        }
-
-        .message-card.animate-in {
-            animation: cardIn 0.6s ease forwards;
-        }
-
-        @keyframes cardIn {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .message-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(232, 82, 122, 0.5);
-            box-shadow: 0 20px 50px rgba(232, 82, 122, 0.15);
-        }
-
-        .message-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 100px;
-            height: 100px;
-            background: radial-gradient(circle at top right, rgba(232, 82, 122, 0.1) 0%, transparent 70%);
-        }
-
-        .message-icon {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            font-size: 1.5rem;
-            opacity: 0.6;
-        }
-
-        .message-text {
-            font-family: 'Amiri', serif;
-            font-size: 1.4rem;
-            line-height: 1.9;
-            color: var(--text);
-            position: relative;
-            z-index: 1;
-        }
-
-        .message-number {
-            position: absolute;
-            bottom: 15px;
-            left: 20px;
-            font-size: 0.8rem;
-            color: var(--accent);
-            opacity: 0.5;
-        }
-
-        /* التوقيع */
-        .signature {
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(211, 47, 47, 0.4);
             text-align: center;
-            margin-top: 60px;
-            padding: 40px;
-            background: var(--bg-card);
-            border-radius: 25px;
-            border: 1px solid rgba(212, 165, 116, 0.3);
+            width: 350px;
+            border: 1px solid #d32f2f;
         }
-
-        .signature-text {
-            font-family: 'Amiri', serif;
-            font-size: 1.3rem;
-            color: var(--text-muted);
-            margin-bottom: 15px;
+        h2 { color: #d32f2f; margin-bottom: 20px; }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #333;
+            background: #2b2b2b;
+            color: white;
+            text-align: center;
         }
-
-        .signature-name {
-            font-family: 'Amiri', serif;
-            font-size: 2rem;
-            background: linear-gradient(135deg, var(--accent-light), var(--gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        button {
+            background-color: #d32f2f;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 10px;
         }
-
-        .signature-hearts {
-            margin-top: 20px;
-            font-size: 1.5rem;
-            color: var(--accent);
-            animation: heartbeat 1.2s ease-in-out infinite;
+        button:hover { background-color: #b22626; }
+        
+        /* تصميم خانات اللعبة */
+        #game-section { display: none; }
+        .slots-container {
+            display: flex;
+            justify-content: space-between;
+            margin: 25px 0;
         }
-
-        /* تأثير الكتابة */
-        .typing-effect {
-            overflow: hidden;
-            white-space: nowrap;
-            border-left: 3px solid var(--accent);
-            animation: typing 3s steps(40) forwards, blink 0.7s infinite;
+        .slot {
+            width: 50px;
+            height: 50px;
+            background-color: #333;
+            border: 2px solid #444;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            transition: 0.3s;
         }
-
-        @keyframes typing {
-            from { width: 0; }
-            to { width: 100%; }
-        }
-
-        @keyframes blink {
-            50% { border-color: transparent; }
-        }
-
-        /* Responsive */
-        @media (max-width: 600px) {
-            .password-box {
-                padding: 40px 25px;
-                margin: 20px;
-            }
-
-            .password-title {
-                font-size: 1.6rem;
-            }
-
-            .name-box {
-                padding: 20px 30px;
-            }
-
-            .name-text {
-                font-size: 2rem;
-            }
-
-            .names-wrapper {
-                gap: 20px;
-            }
-
-            .center-heart {
-                width: 70px;
-                height: 70px;
-            }
-
-            .heart-beat svg {
-                width: 50px;
-                height: 50px;
-            }
-
-            .message-card {
-                padding: 25px 20px;
-            }
-
-            .message-text {
-                font-size: 1.2rem;
-            }
-        }
-
-        /* تحسين الوصولية */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-
-        .password-input:focus-visible,
-        .enter-btn:focus-visible {
-            outline: 3px solid var(--gold);
-            outline-offset: 3px;
-        }
+        .slot.active { border-color: #d32f2f; background-color: #252525; }
+        .info { font-size: 14px; color: #888; margin-top: 15px; }
     </style>
 </head>
 <body>
-    <!-- الخلفية -->
-    <div class="background"></div>
-    
-    <!-- القلوب المتطايرة -->
-    <div class="floating-hearts" id="floatingHearts"></div>
 
-    <!-- شاشة كلمة السر -->
-    <div class="password-screen" id="passwordScreen">
-        <div class="password-box">
-            <div class="lock-icon">
-                <svg viewBox="0 0 24 24">
-                    <path d="M12 17a2 2 0 0 0 2-2a2 2 0 0 0-2-2a2 2 0 0 0-2 2a2 2 0 0 0 2 2m6-9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2h1V6a5 5 0 0 1 5-5a5 5 0 0 1 5 5v2h1m-6-5a3 3 0 0 0-3 3v2h6V6a3 3 0 0 0-3-3Z"/>
-                </svg>
-            </div>
-            <h1 class="password-title">رسالة خاصة جداً</h1>
-            <p class="password-subtitle">هذه الرسالة محمية بكلمة سر خاصة</p>
-            <div class="password-input-wrapper">
-                <input 
-                    type="text" 
-                    class="password-input" 
-                    id="passwordInput" 
-                    placeholder="ادخل كلمة السر..."
-                    autocomplete="off"
-                    aria-label="كلمة السر"
-                >
-            </div>
-            <p class="error-message" id="errorMessage">كلمة السر غير صحيحة، حاول مرة أخرى</p>
-            <button class="enter-btn" id="enterBtn">دخول</button>
-        </div>
+    <div class="container" id="login-section">
+        <h2>تفعيل اللعبة</h2>
+        <input type="text" id="user-id" placeholder="أدخل ID الحساب">
+        <input type="text" id="activation-key" placeholder="كود التفعيل">
+        <button onclick="checkActivation()">تفعيل الآن</button>
+        <p class="info" id="error-msg" style="color: #ff4444; display: none;">الكود غير صحيح!</p>
     </div>
 
-    <!-- المحتوى الرئيسي -->
-    <main class="main-content" id="mainContent">
-        <div class="container">
-            <!-- قسم الأسماء -->
-            <section class="names-section">
-                <div class="names-wrapper">
-                    <div class="name-box">
-                        <span class="name-label">المحب</span>
-                        <div class="name-text">محمود</div>
-                    </div>
-                    
-                    <div class="center-heart">
-                        <div class="heart-glow"></div>
-                        <div class="heart-beat">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                            </svg>
-                        </div>
-                    </div>
-                    
-                    <div class="name-box">
-                        <span class="name-label">المحبوبة</span>
-                        <div class="name-text">عائشة</div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- قسم الرسائل -->
-            <h2 class="messages-title">كلمات من القلب</h2>
-            
-            <div class="messages-grid" id="messagesGrid">
-                <article class="message-card">
-                    <span class="message-icon">❤</span>
-                    <p class="message-text">أنت نبض قلبي وحياتي، أنت النعيم لقلبي والعذاب له، فما أمرك في قلبي وما أحلاك</p>
-                    <span class="message-number">۰۱</span>
-                </article>
-                
-                <article class="message-card">
-                    <span class="message-icon">❤</span>
-                    <p class="message-text">حبك هو كل ما أحتاجه لأشعر بالاكتمال</p>
-                    <span class="message-number">۰۲</span>
-                </article>
-                
-                <article class="message-card">
-                    <span class="message-icon">❤</span>
-                    <p class="message-text">سكنت روحي وتملكت قلبي، ولن تغيب عنهما حتى أموت</p>
-                    <span class="message-number">۰۳</span>
-                </article>
-                
-                <article class="message-card">
-                    <span class="message-icon">❤</span>
-                    <p class="message-text">أحب الحديث معك رغم أنّي لا أملك ما أقول، فسكوتي معك أجمل من كلامي مع غيرك</p>
-                    <span class="message-number">۰٤</span>
-                </article>
-                
-                <article class="message-card">
-                    <span class="message-icon">❤</span>
-                    <p class="message-text">في عينيك أرى كل أحلامي، وفي قربك أجد سعادتي</p>
-                    <span class="message-number">۰۵</span>
-                </article>
-                
-                <article class="message-card">
-                    <span class="message-icon">❤</span>
-                    <p class="message-text">أنتِ شمسي التي تضيء ليالي عمري، وأنتِ قمرتي التي تنير دروب حياتي</p>
-                    <span class="message-number">۰٦</span>
-                </article>
-            </div>
-
-            <!-- التوقيع -->
-            <div class="signature">
-                <p class="signature-text">بكل حب واحترام</p>
-                <div class="signature-name">محمود</div>
-                <div class="signature-hearts">❤ ❤ ❤</div>
-            </div>
+    <div class="container" id="game-section">
+        <h2>Apple Game Predictor</h2>
+        <p id="display-id" style="color: #888;"></p>
+        
+        <div class="slots-container">
+            <div class="slot" id="slot-0">?</div>
+            <div class="slot" id="slot-1">?</div>
+            <div class="slot" id="slot-2">?</div>
+            <div class="slot" id="slot-3">?</div>
+            <div class="slot" id="slot-4">?</div>
         </div>
-    </main>
+
+        <button onclick="startGame()">بـدء التوقع</button>
+        <p class="info">اضغط بدء لتغيير مكان التفاحة</p>
+    </div>
 
     <script>
-        // البيانات
-        const CORRECT_PASSWORD = 'اوشا';
-        
-        // العناصر
-        const passwordScreen = document.getElementById('passwordScreen');
-        const passwordInput = document.getElementById('passwordInput');
-        const enterBtn = document.getElementById('enterBtn');
-        const errorMessage = document.getElementById('errorMessage');
-        const mainContent = document.getElementById('mainContent');
-        const messagesGrid = document.getElementById('messagesGrid');
-        const floatingHearts = document.getElementById('floatingHearts');
+        const CORRECT_KEY = "JVTY9-DQT7X-WMCFW-62UWQ";
 
-        // إنشاء القلوب المتطايرة
-        function createFloatingHearts() {
-            const heartSymbols = ['❤', '♥', '♡', '❥'];
-            
-            for (let i = 0; i < 15; i++) {
-                const heart = document.createElement('span');
-                heart.className = 'heart-particle';
-                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
-                heart.style.left = Math.random() * 100 + '%';
-                heart.style.animationDelay = Math.random() * 8 + 's';
-                heart.style.animationDuration = (6 + Math.random() * 4) + 's';
-                heart.style.fontSize = (15 + Math.random() * 20) + 'px';
-                floatingHearts.appendChild(heart);
-            }
-        }
+        function checkActivation() {
+            const userId = document.getElementById('user-id').value;
+            const userKey = document.getElementById('activation-key').value;
+            const errorMsg = document.getElementById('error-msg');
 
-        // التحقق من كلمة السر
-        function checkPassword() {
-            const enteredPassword = passwordInput.value.trim();
-            
-            if (enteredPassword === CORRECT_PASSWORD) {
-                passwordScreen.classList.add('hidden');
-                setTimeout(() => {
-                    mainContent.classList.add('visible');
-                    animateMessages();
-                }, 800);
+            if (userKey === CORRECT_KEY && userId.trim() !== "") {
+                document.getElementById('login-section').style.display = 'none';
+                document.getElementById('game-section').style.display = 'block';
+                document.getElementById('display-id').innerText = "ID: " + userId;
             } else {
-                errorMessage.classList.add('show');
-                passwordInput.style.borderColor = '#ff6b6b';
-                passwordInput.style.animation = 'shake 0.5s ease';
-                
-                setTimeout(() => {
-                    passwordInput.style.animation = '';
-                }, 500);
+                errorMsg.style.display = 'block';
+                errorMsg.innerText = userId.trim() === "" ? "يرجى إدخال ID الحساب" : "كود التفعيل غير صحيح!";
             }
         }
 
-        // تحريك البطاقات
-        function animateMessages() {
-            const cards = messagesGrid.querySelectorAll('.message-card');
-            cards.forEach((card, index) => {
-                setTimeout(() => {
-                    card.classList.add('animate-in');
-                }, index * 150);
-            });
+        function startGame() {
+            // مسح الخانات القديمة
+            for (let i = 0; i < 5; i++) {
+                const slot = document.getElementById(`slot-${i}`);
+                slot.innerText = "?";
+                slot.classList.remove('active');
+            }
+
+            // اختيار مكان عشوائي للتفاحة (من 0 لـ 4)
+            const luckyIndex = Math.floor(Math.random() * 5);
+            
+            // إظهار التفاحة
+            setTimeout(() => {
+                const luckySlot = document.getElementById(`slot-${luckyIndex}`);
+                luckySlot.innerText = "🍎";
+                luckySlot.classList.add('active');
+            }, 100);
         }
-
-        // إضافة تأثير الاهتزاز
-        const shakeStyle = document.createElement('style');
-        shakeStyle.textContent = `
-            @keyframes shake {
-                0%, 100% { transform: translateX(0); }
-                20% { transform: translateX(-10px); }
-                40% { transform: translateX(10px); }
-                60% { transform: translateX(-10px); }
-                80% { transform: translateX(10px); }
-            }
-        `;
-        document.head.appendChild(shakeStyle);
-
-        // الأحداث
-        enterBtn.addEventListener('click', checkPassword);
-        
-        passwordInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                checkPassword();
-            }
-        });
-
-        passwordInput.addEventListener('input', () => {
-            errorMessage.classList.remove('show');
-            passwordInput.style.borderColor = '';
-        });
-
-        // تأثير hover على البطاقات
-        document.addEventListener('mousemove', (e) => {
-            const cards = document.querySelectorAll('.message-card');
-            cards.forEach(card => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                
-                if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
-                    const glowX = (x / rect.width) * 100;
-                    const glowY = (y / rect.height) * 100;
-                    card.style.background = `radial-gradient(circle at ${glowX}% ${glowY}%, rgba(232, 82, 122, 0.15), var(--bg-card))`;
-                } else {
-                    card.style.background = '';
-                }
-            });
-        });
-
-        // بدء التطبيق
-        createFloatingHearts();
-        passwordInput.focus();
     </script>
 </body>
 </html>
